@@ -1,0 +1,1378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jeffin Portfolio — Presentation</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #0a0a1a;
+      color: #fff;
+      overflow-x: hidden;
+    }
+
+    .slide-container {
+      width: 100vw;
+      height: 100vh;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .slide {
+      width: 100vw;
+      height: 100vh;
+      display: none;
+      flex-direction: column;
+      padding: 40px 60px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .slide.active {
+      display: flex;
+    }
+
+    .slide-number {
+      position: absolute;
+      bottom: 20px;
+      right: 40px;
+      font-size: 13px;
+      color: #4a5568;
+      font-weight: 600;
+    }
+
+    .slide-title-bar {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 30px;
+    }
+
+    .slide-section-tag {
+      background: rgba(124, 58, 237, 0.2);
+      border: 1px solid rgba(124, 58, 237, 0.4);
+      border-radius: 50px;
+      padding: 4px 14px;
+      font-size: 11px;
+      font-weight: 600;
+      color: #a78bfa;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+    }
+
+    .slide h1 {
+      font-size: 42px;
+      font-weight: 900;
+      letter-spacing: -2px;
+      line-height: 1.1;
+    }
+
+    .slide h2 {
+      font-size: 32px;
+      font-weight: 800;
+      letter-spacing: -1.5px;
+      margin-bottom: 20px;
+    }
+
+    .slide p {
+      font-size: 16px;
+      color: #94a3b8;
+      line-height: 1.7;
+    }
+
+    .nav-controls {
+      position: fixed;
+      bottom: 30px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 12px;
+      z-index: 1000;
+    }
+
+    .nav-btn {
+      background: rgba(124, 58, 237, 0.3);
+      border: 1px solid rgba(124, 58, 237, 0.5);
+      color: #fff;
+      border-radius: 50px;
+      padding: 8px 20px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: 'Inter', sans-serif;
+      transition: all 0.2s;
+    }
+
+    .nav-btn:hover {
+      background: #7c3aed;
+    }
+
+    .dots {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: rgba(167, 139, 250, 0.3);
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .dot.active {
+      background: #a78bfa;
+      width: 24px;
+      border-radius: 4px;
+    }
+
+    /* ── Slide 1: Title ── */
+    #slide1 {
+      background: linear-gradient(135deg, #05050f 0%, #0a0a2a 100%);
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+    }
+
+    #slide1 .glow {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 600px;
+      height: 500px;
+      background: radial-gradient(ellipse, rgba(109, 40, 217, 0.25) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    #slide1 .title-main {
+      font-size: 56px;
+      font-weight: 900;
+      letter-spacing: -3px;
+      line-height: 1.1;
+      margin-bottom: 16px;
+      position: relative;
+      z-index: 1;
+    }
+
+    #slide1 .title-main .accent {
+      background: linear-gradient(135deg, #a78bfa, #c084fc);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    #slide1 .subtitle {
+      font-size: 18px;
+      color: #94a3b8;
+      margin-bottom: 40px;
+      position: relative;
+      z-index: 1;
+    }
+
+    #slide1 .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      border: 1px solid rgba(167, 139, 250, 0.3);
+      border-radius: 50px;
+      padding: 6px 18px;
+      font-size: 13px;
+      color: #94a3b8;
+      background: rgba(167, 139, 250, 0.06);
+      position: relative;
+      z-index: 1;
+    }
+
+    #slide1 .badge .dot-green {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #4ade80;
+      box-shadow: 0 0 8px #4ade80;
+      animation: blink 2s infinite;
+    }
+
+    @keyframes blink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.3; }
+    }
+
+    /* ── Slide 2: About Project ── */
+    #slide2 {
+      background: #05050f;
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      flex: 1;
+      align-items: center;
+    }
+
+    .about-left h2 {
+      font-size: 36px;
+      font-weight: 800;
+      letter-spacing: -1.5px;
+      margin-bottom: 16px;
+      background: linear-gradient(135deg, #fff, rgba(167, 139, 250, 0.7));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .about-left p {
+      font-size: 15px;
+      color: #94a3b8;
+      line-height: 1.8;
+      margin-bottom: 20px;
+    }
+
+    .about-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .about-tag {
+      background: rgba(124, 58, 237, 0.15);
+      border: 1px solid rgba(124, 58, 237, 0.3);
+      border-radius: 50px;
+      padding: 5px 14px;
+      font-size: 12px;
+      color: #a78bfa;
+      font-weight: 500;
+    }
+
+    .about-right {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .info-card {
+      background: #0e0e20;
+      border: 1px solid rgba(167, 139, 250, 0.15);
+      border-radius: 16px;
+      padding: 16px 20px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .info-card .ico {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: rgba(124, 58, 237, 0.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      flex-shrink: 0;
+    }
+
+    .info-card .label {
+      font-size: 11px;
+      color: #4a5568;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 2px;
+    }
+
+    .info-card .value {
+      font-size: 14px;
+      color: #fff;
+      font-weight: 600;
+    }
+
+    /* ── Slide 3: Typography ── */
+    #slide3 {
+      background: #05050f;
+    }
+
+    .typo-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 30px;
+      flex: 1;
+      overflow: hidden;
+    }
+
+    .typo-col h3 {
+      font-size: 13px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: #a78bfa;
+      margin-bottom: 16px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid rgba(167, 139, 250, 0.15);
+    }
+
+    .font-sample {
+      margin-bottom: 20px;
+    }
+
+    .font-sample .font-name {
+      font-size: 11px;
+      color: #4a5568;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 6px;
+    }
+
+    .font-sample .font-preview {
+      font-size: 28px;
+      font-weight: 900;
+      color: #fff;
+      letter-spacing: -1px;
+    }
+
+    .font-sample .font-preview.medium {
+      font-weight: 500;
+      font-size: 20px;
+      color: #94a3b8;
+    }
+
+    .color-swatch-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .color-swatch {
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .swatch-block {
+      height: 60px;
+    }
+
+    .swatch-label {
+      background: #0e0e20;
+      padding: 6px 8px;
+      font-size: 10px;
+      color: #94a3b8;
+    }
+
+    .swatch-label .hex {
+      display: block;
+      font-weight: 700;
+      color: #fff;
+      font-size: 11px;
+      margin-top: 1px;
+    }
+
+    /* ── Slide 4: Code Structure ── */
+    #slide4 {
+      background: #05050f;
+    }
+
+    .code-structure {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 24px;
+      flex: 1;
+      align-items: stretch;
+    }
+
+    .code-col {
+      background: #0e0e20;
+      border: 1px solid rgba(167, 139, 250, 0.15);
+      border-radius: 18px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .code-col h3 {
+      font-size: 14px;
+      font-weight: 700;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid rgba(167, 139, 250, 0.12);
+    }
+
+    .code-col h3 .tag {
+      background: rgba(124, 58, 237, 0.25);
+      border-radius: 6px;
+      padding: 2px 8px;
+      font-size: 10px;
+      color: #a78bfa;
+      font-weight: 600;
+    }
+
+    .code-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      flex: 1;
+    }
+
+    .code-list li {
+      font-size: 12px;
+      color: #94a3b8;
+      padding-left: 16px;
+      position: relative;
+      line-height: 1.5;
+    }
+
+    .code-list li::before {
+      content: '→';
+      position: absolute;
+      left: 0;
+      color: #a78bfa;
+      font-size: 10px;
+      top: 2px;
+    }
+
+    .code-list li strong {
+      color: #c084fc;
+      font-weight: 600;
+    }
+
+    /* ── Slide 5: CSS Features ── */
+    #slide5 {
+      background: #05050f;
+    }
+
+    .css-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      flex: 1;
+    }
+
+    .css-card {
+      background: #0e0e20;
+      border: 1px solid rgba(167, 139, 250, 0.15);
+      border-radius: 18px;
+      padding: 20px 22px;
+    }
+
+    .css-card h3 {
+      font-size: 14px;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 12px;
+    }
+
+    .css-card p {
+      font-size: 12px;
+      color: #94a3b8;
+      line-height: 1.7;
+    }
+
+    .css-card .highlight {
+      color: #a78bfa;
+      font-weight: 600;
+    }
+
+    .mini-demo {
+      display: flex;
+      gap: 8px;
+      margin-top: 12px;
+      flex-wrap: wrap;
+    }
+
+    .demo-pill {
+      background: rgba(124, 58, 237, 0.15);
+      border: 1px solid rgba(124, 58, 237, 0.3);
+      border-radius: 50px;
+      padding: 4px 12px;
+      font-size: 11px;
+      color: #c084fc;
+      font-weight: 500;
+    }
+
+    /* ── Slide 6: Animations ── */
+    #slide6 {
+      background: #05050f;
+    }
+
+    .anim-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      flex: 1;
+    }
+
+    .anim-card {
+      background: #0e0e20;
+      border: 1px solid rgba(167, 139, 250, 0.15);
+      border-radius: 18px;
+      padding: 20px 22px;
+    }
+
+    .anim-card h3 {
+      font-size: 14px;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 10px;
+    }
+
+    .anim-card p {
+      font-size: 12px;
+      color: #94a3b8;
+      line-height: 1.7;
+    }
+
+    .anim-demo {
+      margin-top: 12px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .anim-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #a78bfa;
+      animation: pulse 2s ease-in-out infinite;
+    }
+
+    .anim-dot.green {
+      background: #4ade80;
+      box-shadow: 0 0 8px #4ade80;
+      animation: blink-dot 2s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 0.4; transform: scale(0.9); }
+      50% { opacity: 1; transform: scale(1.1); }
+    }
+
+    @keyframes blink-dot {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.3; }
+    }
+
+    .anim-marquee {
+      overflow: hidden;
+      border: 1px solid rgba(167, 139, 250, 0.15);
+      border-radius: 10px;
+      padding: 8px 0;
+      background: rgba(167, 139, 250, 0.03);
+      width: 200px;
+    }
+
+    .anim-marquee-track {
+      display: flex;
+      width: max-content;
+      animation: marquee 6s linear infinite;
+    }
+
+    @keyframes marquee {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+
+    .anim-marquee-track span {
+      padding: 0 16px;
+      font-size: 11px;
+      color: #94a3b8;
+      white-space: nowrap;
+      border-right: 1px solid rgba(167, 139, 250, 0.1);
+    }
+
+    .anim-word-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 4px;
+      width: 140px;
+    }
+
+    .anim-word-grid span {
+      background: rgba(124, 58, 237, 0.1);
+      border-radius: 4px;
+      padding: 3px 5px;
+      font-size: 9px;
+      color: #94a3b8;
+      text-align: center;
+    }
+
+    .anim-word-grid span.wb {
+      background: rgba(124, 58, 237, 0.25);
+      color: #fff;
+      font-weight: 700;
+    }
+
+    .anim-btn-demo {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(124, 58, 237, 0.2);
+      border: 1px solid rgba(124, 58, 237, 0.4);
+      border-radius: 50px;
+      padding: 6px 6px 6px 16px;
+      font-size: 12px;
+      color: #fff;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: 'Inter', sans-serif;
+    }
+
+    .anim-btn-demo .arrow {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: #7c3aed;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      transition: transform 0.2s;
+    }
+
+    .anim-card.hover-demo:hover {
+      border-color: rgba(167, 139, 250, 0.5);
+      transform: translateY(-3px);
+      transition: all 0.3s;
+    }
+
+    /* ── Slide 7: Footer Effect ── */
+    #slide7 {
+      background: #05050f;
+    }
+
+    .footer-effect-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 30px;
+      flex: 1;
+      align-items: center;
+    }
+
+    .footer-left h2 {
+      font-size: 32px;
+      font-weight: 800;
+      letter-spacing: -1.5px;
+      margin-bottom: 16px;
+      background: linear-gradient(135deg, #fff, rgba(167, 139, 250, 0.7));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .footer-left p {
+      font-size: 14px;
+      color: #94a3b8;
+      line-height: 1.8;
+      margin-bottom: 20px;
+    }
+
+    .footer-steps {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .footer-step {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      background: #0e0e20;
+      border: 1px solid rgba(167, 139, 250, 0.12);
+      border-radius: 14px;
+      padding: 12px 16px;
+    }
+
+    .footer-step .num {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: rgba(124, 58, 237, 0.3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 700;
+      color: #a78bfa;
+      flex-shrink: 0;
+    }
+
+    .footer-step .text {
+      font-size: 13px;
+      color: #94a3b8;
+      line-height: 1.6;
+    }
+
+    .footer-step .text strong {
+      color: #fff;
+      font-weight: 600;
+    }
+
+    .footer-visual {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .footer-mini {
+      background: #b39ddb;
+      border-radius: 14px;
+      padding: 16px 20px;
+    }
+
+    .footer-mini .label {
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: #6b21a8;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .footer-mini .links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .footer-mini .flink {
+      background: rgba(107, 33, 168, 0.15);
+      border-radius: 50px;
+      padding: 4px 12px;
+      font-size: 11px;
+      color: #2e1065;
+      font-weight: 500;
+    }
+
+    .contact-mini {
+      background: #0d0c22;
+      border: 1px solid rgba(167, 139, 250, 0.2);
+      border-radius: 20px;
+      padding: 20px;
+      text-align: center;
+    }
+
+    .contact-mini .c-title {
+      font-size: 16px;
+      font-weight: 800;
+      color: #fff;
+      margin-bottom: 6px;
+    }
+
+    .contact-mini .c-sub {
+      font-size: 11px;
+      color: #94a3b8;
+      margin-bottom: 12px;
+    }
+
+    .contact-mini .c-input {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(167, 139, 250, 0.2);
+      border-radius: 50px;
+      padding: 8px 16px;
+      font-size: 12px;
+      color: #fff;
+      font-family: 'Inter', sans-serif;
+      width: 100%;
+      margin-bottom: 8px;
+    }
+
+    .contact-mini .c-btn {
+      background: rgba(124, 58, 237, 0.85);
+      border: 1px solid rgba(124, 58, 237, 0.5);
+      border-radius: 50px;
+      padding: 6px 14px;
+      font-size: 11px;
+      color: #fff;
+      font-weight: 700;
+      font-family: 'Inter', sans-serif;
+      cursor: pointer;
+    }
+
+    /* ── Slide 8: Thank You ── */
+    #slide8 {
+      background: linear-gradient(135deg, #05050f 0%, #0a0a2a 100%);
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+    }
+
+    #slide8 .glow-center {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 500px;
+      height: 400px;
+      background: radial-gradient(ellipse, rgba(109, 40, 217, 0.3) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    #slide8 h1 {
+      font-size: 64px;
+      font-weight: 900;
+      letter-spacing: -3px;
+      position: relative;
+      z-index: 1;
+      background: linear-gradient(135deg, #a78bfa, #c084fc);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    #slide8 p {
+      font-size: 18px;
+      color: #94a3b8;
+      margin-top: 12px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .slide-top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0;
+    }
+
+    .slide-top-bar .logo {
+      font-size: 15px;
+      font-weight: 900;
+      color: #fff;
+    }
+
+    .slide-top-bar .logo span {
+      color: #a78bfa;
+    }
+
+    .slide-top-bar .presenter {
+      font-size: 12px;
+      color: #4a5568;
+    }
+  </style>
+</head>
+<body>
+
+<div class="slide-container">
+
+  <!-- SLIDE 1: Title -->
+  <div class="slide active" id="slide1">
+    <div class="glow"></div>
+    <div class="badge">
+      <span class="dot-green"></span>
+      Open to UI/UX & Web Dev Roles
+    </div>
+    <h1 class="title-main">Portfolio Website<br><span class="accent">Jeffin Biju</span></h1>
+    <p class="subtitle">BCA Graduate · UI/UX Designer & Web Developer · Kochi, Kerala</p>
+    <div class="badge" style="position:relative; z-index:1;">
+      Press → to navigate slides
+    </div>
+    <span class="slide-number">01 / 08</span>
+  </div>
+
+  <!-- SLIDE 2: About the Project -->
+  <div class="slide" id="slide2">
+    <div class="slide-top-bar">
+      <div class="logo">Jeffin<span>.</span></div>
+      <div class="presenter">Jeffin Biju — Portfolio Presentation</div>
+    </div>
+    <div class="slide-title-bar">
+      <span class="slide-section-tag">Overview</span>
+    </div>
+    <h2 style="margin-bottom:24px;">About This Project</h2>
+    <div class="about-grid">
+      <div class="about-left">
+        <h2>A Personal Portfolio<br>Built from Scratch</h2>
+        <p>This is my personal portfolio website — a single-page application built entirely with HTML, CSS, and vanilla JavaScript. No frameworks, no templates. Every element was designed and coded by me to showcase my skills as a UI/UX Designer and Web Developer.</p>
+        <p>The design follows a modern dark theme with purple accents, glassmorphism effects, and smooth scroll-triggered animations — creating an impressive, professional experience for recruiters and clients.</p>
+        <div class="about-tags">
+          <span class="about-tag">HTML5</span>
+          <span class="about-tag">CSS3</span>
+          <span class="about-tag">JavaScript</span>
+          <span class="about-tag">Responsive Design</span>
+          <span class="about-tag">UI/UX Design</span>
+          <span class="about-tag">Figma</span>
+          <span class="about-tag">Google Fonts</span>
+          <span class="about-tag">No Frameworks</span>
+        </div>
+      </div>
+      <div class="about-right">
+        <div class="info-card">
+          <div class="ico">🎓</div>
+          <div>
+            <div class="label">Role</div>
+            <div class="value">Designer & Developer</div>
+          </div>
+        </div>
+        <div class="info-card">
+          <div class="ico">🛠️</div>
+          <div>
+            <div class="label">Tech Stack</div>
+            <div class="value">HTML · CSS · JS (Vanilla)</div>
+          </div>
+        </div>
+        <div class="info-card">
+          <div class="ico">📱</div>
+          <div>
+            <div class="label">Sections</div>
+            <div class="value">Hero, Skills, Why Me, Projects, Education, Contact</div>
+          </div>
+        </div>
+        <div class="info-card">
+          <div class="ico">⚡</div>
+          <div>
+            <div class="label">Features</div>
+            <div class="value">Animations, Form Validation, Scroll Reveal, Glassmorphism</div>
+          </div>
+        </div>
+        <div class="info-card">
+          <div class="ico">📂</div>
+          <div>
+            <div class="label">Files</div>
+            <div class="value">index.html · style1.css · script2.js</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <span class="slide-number">02 / 08</span>
+  </div>
+
+  <!-- SLIDE 3: Typography & Colors -->
+  <div class="slide" id="slide3">
+    <div class="slide-top-bar">
+      <div class="logo">Jeffin<span>.</span></div>
+      <div class="presenter">Jeffin Biju — Portfolio Presentation</div>
+    </div>
+    <div class="slide-title-bar">
+      <span class="slide-section-tag">Design System</span>
+    </div>
+    <h2>Typography &amp; Color Palette</h2>
+    <div class="typo-grid">
+      <div class="typo-col">
+        <h3>Font Family</h3>
+        <div class="font-sample">
+          <div class="font-name">Inter — Google Fonts</div>
+          <div class="font-preview">Aa Bb Cc Dd Ee</div>
+        </div>
+        <div class="font-sample">
+          <div class="font-name">Weights Used</div>
+          <div class="font-preview medium" style="display:flex;gap:20px;flex-wrap:wrap;">
+            <span style="font-weight:300;">Light 300</span>
+            <span style="font-weight:500;">Medium 500</span>
+            <span style="font-weight:700;">Bold 700</span>
+            <span style="font-weight:900;">Black 900</span>
+          </div>
+        </div>
+        <h3 style="margin-top:16px;">Font Scale</h3>
+        <div style="display:flex;flex-direction:column;gap:6px;">
+          <div style="display:flex;align-items:baseline;gap:12px;">
+            <span style="font-size:10px;color:#4a5568;width:50px;">Label</span>
+            <span style="font-size:12px;color:#a78bfa;font-weight:600;">12px — Eyebrow text</span>
+          </div>
+          <div style="display:flex;align-items:baseline;gap:12px;">
+            <span style="font-size:10px;color:#4a5568;width:50px;">Body</span>
+            <span style="font-size:14px;color:#94a3b8;">14px — Descriptions</span>
+          </div>
+          <div style="display:flex;align-items:baseline;gap:12px;">
+            <span style="font-size:10px;color:#4a5568;width:50px;">Sub</span>
+            <span style="font-size:16px;color:#94a3b8;">16px — Subtitles</span>
+          </div>
+          <div style="display:flex;align-items:baseline;gap:12px;">
+            <span style="font-size:10px;color:#4a5568;width:50px;">Title</span>
+            <span style="font-size:32px;font-weight:800;color:#fff;letter-spacing:-1px;">32–52px Section titles</span>
+          </div>
+          <div style="display:flex;align-items:baseline;gap:12px;">
+            <span style="font-size:10px;color:#4a5568;width:50px;">Hero</span>
+            <span style="font-size:52px;font-weight:900;color:#fff;letter-spacing:-3px;">48–90px Hero headline</span>
+          </div>
+        </div>
+      </div>
+      <div class="typo-col">
+        <h3>Color Palette</h3>
+        <div class="color-swatch-grid">
+          <div class="color-swatch">
+            <div class="swatch-block" style="background:#05050f;"></div>
+            <div class="swatch-label">Dark BG<span class="hex">#05050f</span></div>
+          </div>
+          <div class="color-swatch">
+            <div class="swatch-block" style="background:#0e0e20;"></div>
+            <div class="swatch-label">Card BG<span class="hex">#0e0e20</span></div>
+          </div>
+          <div class="color-swatch">
+            <div class="swatch-block" style="background:#a78bfa;"></div>
+            <div class="swatch-label">Primary<span class="hex">#a78bfa</span></div>
+          </div>
+          <div class="color-swatch">
+            <div class="swatch-block" style="background:#7c3aed;"></div>
+            <div class="swatch-label">Button<span class="hex">#7c3aed</span></div>
+          </div>
+          <div class="color-swatch">
+            <div class="swatch-block" style="background:#c084fc;"></div>
+            <div class="swatch-label">Accent<span class="hex">#c084fc</span></div>
+          </div>
+          <div class="color-swatch">
+            <div class="swatch-block" style="background:#4ade80;"></div>
+            <div class="swatch-label">Success<span class="hex">#4ade80</span></div>
+          </div>
+          <div class="color-swatch">
+            <div class="swatch-block" style="background:#e53935;"></div>
+            <div class="swatch-label">Error<span class="hex">#e53935</span></div>
+          </div>
+          <div class="color-swatch">
+            <div class="swatch-block" style="background:#94a3b8;"></div>
+            <div class="swatch-label">Muted<span class="hex">#94a3b8</span></div>
+          </div>
+        </div>
+        <h3>Glow & Transparency</h3>
+        <div style="display:flex;flex-direction:column;gap:8px;">
+          <div style="display:flex;align-items:center;gap:10px;">
+            <div style="width:40px;height:40px;border-radius:10px;background:rgba(124,58,237,0.35);box-shadow:0 0 20px rgba(124,58,237,0.4);"></div>
+            <span style="font-size:12px;color:#94a3b8;">Purple Glow — <span style="color:#a78bfa;">rgba(124,58,237,0.35)</span></span>
+          </div>
+          <div style="display:flex;align-items:center;gap:10px;">
+            <div style="width:40px;height:40px;border-radius:10px;background:rgba(10,10,25,0.75);backdrop-filter:blur(20px);border:1px solid rgba(167,139,250,0.15);"></div>
+            <span style="font-size:12px;color:#94a3b8;">Glassmorphism — navbar blur effect</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:10px;">
+            <div style="width:40px;height:40px;border-radius:10px;background:linear-gradient(135deg,rgba(109,40,217,.28),transparent,rgba(124,58,237,.12));"></div>
+            <span style="font-size:12px;color:#94a3b8;">Radial Gradient — hero glow blobs</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <span class="slide-number">03 / 08</span>
+  </div>
+
+  <!-- SLIDE 4: Code Structure -->
+  <div class="slide" id="slide4">
+    <div class="slide-top-bar">
+      <div class="logo">Jeffin<span>.</span></div>
+      <div class="presenter">Jeffin Biju — Portfolio Presentation</div>
+    </div>
+    <div class="slide-title-bar">
+      <span class="slide-section-tag">Code Architecture</span>
+    </div>
+    <h2>How the Project is Structured</h2>
+    <div class="code-structure">
+      <div class="code-col">
+        <h3>&lt;header&gt; <span class="tag">HTML</span></h3>
+        <ul class="code-list">
+          <li><strong>Sticky navbar</strong> with glassmorphism blur effect</li>
+          <li><strong>Nav logo</strong> — "Jeffin" with bold typography</li>
+          <li><strong>Nav links</strong> — Skills, Work, Experience, Contact</li>
+          <li><strong>CTA button</strong> — "Hire Me" with animated arrow icon</li>
+          <li><strong>Hero section</strong> — 92vh height, centered layout</li>
+          <li><strong>Hero badge</strong> — blinking green dot + "Open to roles"</li>
+          <li><strong>Avatar badges</strong> — JB, UI, UX, WD initials in gradient circles</li>
+          <li><strong>Hero title</strong> — gradient text with accent highlight</li>
+          <li><strong>CTA buttons</strong> — "View My Work" + "Download Resume"</li>
+        </ul>
+      </div>
+      <div class="code-col">
+        <h3>&lt;body&gt; <span class="tag">HTML</span></h3>
+        <ul class="code-list">
+          <li><strong>Marquee ticker</strong> — infinite scrolling skills bar</li>
+          <li><strong>Skills section</strong> — 3-column grid cards with visuals</li>
+          <li><strong>Why Hire Me</strong> — 4-card grid with icons and glows</li>
+          <li><strong>Projects grid</strong> — 3 project cards (Aqua Track, Project Heed, BiteDash)</li>
+          <li><strong>Figma link</strong> — BiteDash links to actual Figma prototype</li>
+          <li><strong>Education timeline</strong> — grid layout with period + details</li>
+          <li><strong>Contact box</strong> — grid background + email input + validation</li>
+          <li><strong>Email validation</strong> — 8 checks on submit click</li>
+          <li><strong>Success/Error</strong> — animated feedback messages</li>
+        </ul>
+      </div>
+      <div class="code-col">
+        <h3>&lt;footer&gt; <span class="tag">HTML</span></h3>
+        <ul class="code-list">
+          <li><strong>Sticky footer</strong> — stays at bottom with purple background</li>
+          <li><strong>5-column grid</strong> — Logo, Navigate, Connect, Looking For, Tools</li>
+          <li><strong>Footer links</strong> — LinkedIn, GitHub, Email, Resume PDF</li>
+          <li><strong>Copyright</strong> — "© 2026 Jeffin Biju · Kochi, Kerala"</li>
+          <li><strong>Back to top</strong> — smooth scroll button</li>
+          <li><strong>Responsive</strong> — 2-column grid on tablets</li>
+        </ul>
+        <h3 style="margin-top:16px;">JS Logic <span class="tag">JavaScript</span></h3>
+        <ul class="code-list">
+          <li><strong>Scroll listener</strong> — debounced with requestAnimationFrame</li>
+          <li><strong>Scroll reveal</strong> — elements fade in when entering viewport</li>
+          <li><strong>Navbar state</strong> — adds .scrolled class after 60px</li>
+          <li><strong>Email regex</strong> — strict validation pattern</li>
+          <li><strong>Flicker timer</strong> — random opacity on skill word grid</li>
+        </ul>
+      </div>
+    </div>
+    <span class="slide-number">04 / 08</span>
+  </div>
+
+  <!-- SLIDE 5: CSS Features -->
+  <div class="slide" id="slide5">
+    <div class="slide-top-bar">
+      <div class="logo">Jeffin<span>.</span></div>
+      <div class="presenter">Jeffin Biju — Portfolio Presentation</div>
+    </div>
+    <div class="slide-title-bar">
+      <span class="slide-section-tag">CSS Styling</span>
+    </div>
+    <h2>CSS Features &amp; Styling Details</h2>
+    <div class="css-grid">
+      <div class="css-card">
+        <h3>🎨 Gradient Text</h3>
+        <p>Hero title uses <span class="highlight">-webkit-background-clip: text</span> with a 3-stop gradient (white → transparent white) and <span class="highlight">letter-spacing: -3px</span> for a premium look. Accent word gets a separate purple → violet gradient.</p>
+        <div style="margin-top:12px;font-size:22px;font-weight:900;letter-spacing:-2px;background:linear-gradient(175deg,#ffffff 30%,rgba(255,255,255,.55)100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">
+          Beautiful UIs
+        </div>
+      </div>
+      <div class="css-card">
+        <h3>🔘 Pill-Shaped Buttons</h3>
+        <p>All buttons use <span class="highlight">border-radius: 50px</span> for a modern pill shape. Arrow icons rotate <span class="highlight">-45° on hover</span> using CSS transition on transform property.</p>
+        <div class="mini-demo">
+          <button class="anim-btn-demo" style="cursor:pointer;">
+            View My Work <span class="arrow">↗</span>
+          </button>
+          <button class="anim-btn-demo" style="background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.15);cursor:pointer;">
+            Download Resume <span class="arrow" style="background:rgba(167,139,250,.3);">↓</span>
+          </button>
+        </div>
+      </div>
+      <div class="css-card">
+        <h3>📐 Card Spacing & Border Radius</h3>
+        <p>Cards use <span class="highlight">border-radius: 22px</span>, padding of <span class="highlight">2rem</span>, and <span class="highlight">gap: 1.5rem</span> in a 3-column grid. Hover adds <span class="highlight">translateY(-5px)</span> lift effect.</p>
+        <div class="mini-demo">
+          <div style="background:#0e0e20;border:1px solid rgba(167,139,250,0.18);border-radius:22px;padding:16px;width:120px;text-align:center;font-size:11px;color:#94a3b8;">22px radius card with 1.5rem gap</div>
+        </div>
+      </div>
+      <div class="css-card">
+        <h3>🔗 Card Hover Effects</h3>
+        <p>On hover, cards change <span class="highlight">border-color</span> from 0.18 → 0.45 opacity and lift <span class="highlight">5px up</span> with a <span class="highlight">0.3s ease transition</span>. Arrow buttons rotate -45° on hover.</p>
+        <div class="mini-demo" style="flex-direction:column;align-items:flex-start;gap:8px;">
+          <div style="font-size:11px;color:#4a5568;">CSS: <span style="color:#a78bfa;">transition: border-color .3s, transform .3s;</span></div>
+          <div style="font-size:11px;color:#4a5568;">CSS: <span style="color:#a78bfa;">transform: translateY(-5px);</span></div>
+          <div style="font-size:11px;color:#4a5568;">CSS: <span style="color:#a78bfa;">border-color: rgba(167,139,250,.45);</span></div>
+        </div>
+      </div>
+      <div class="css-card">
+        <h3>🫧 Glassmorphism Navbar</h3>
+        <p>Navbar uses <span class="highlight">backdrop-filter: blur(20px)</span> with <span class="highlight">background: rgba(10,10,25,0.75)</span> and a <span class="highlight">50px border-radius</span> pill shape. Becomes more opaque on scroll with border color change.</p>
+        <div class="mini-demo">
+          <div style="background:rgba(10,10,25,0.75);backdrop-filter:blur(20px);border:1px solid rgba(167,139,250,0.15);border-radius:50px;padding:8px 16px;font-size:11px;color:#fff;font-weight:600;display:flex;gap:12px;">
+            <span>Skills</span><span>Work</span><span style="background:rgba(167,139,250,0.18);padding:2px 8px;border-radius:50px;">Hire Me</span>
+          </div>
+        </div>
+      </div>
+      <div class="css-card">
+        <h3>📏 CSS Variables & Spacing</h3>
+        <p>All colors and spacing use <span class="highlight">CSS custom properties</span> (variables) defined in <span class="highlight">:root</span>. This makes the theme consistent and easy to change globally.</p>
+        <div class="mini-demo" style="flex-direction:column;align-items:flex-start;gap:6px;">
+          <div style="font-size:11px;color:#4a5568;"><span style="color:#a78bfa;">:root</span> { <span style="color:#c084fc;">--purple:</span> #a78bfa; <span style="color:#c084fc;">--card-bg:</span> #0e0e20; }</div>
+          <div style="font-size:11px;color:#4a5568;">Used everywhere: <span style="color:#fff;">color: var(--purple)</span></div>
+        </div>
+      </div>
+    </div>
+    <span class="slide-number">05 / 08</span>
+  </div>
+
+  <!-- SLIDE 6: Animations -->
+  <div class="slide" id="slide6">
+    <div class="slide-top-bar">
+      <div class="logo">Jeffin<span>.</span></div>
+      <div class="presenter">Jeffin Biju — Portfolio Presentation</div>
+    </div>
+    <div class="slide-title-bar">
+      <span class="slide-section-tag">Animations</span>
+    </div>
+    <h2>Animations &amp; Interactive Effects</h2>
+    <div class="anim-grid">
+      <div class="anim-card">
+        <h3>✨ Scroll Reveal</h3>
+        <p>As user scrolls down, elements fade in and slide up using <span style="color:#a78bfa;">opacity</span> and <span style="color:#a78bfa;">transform: translateY(28px)</span> transitions. Triggered when element enters <span style="color:#a78bfa;">viewport + 100px</span>.</p>
+        <div style="margin-top:12px;display:flex;flex-direction:column;gap:6px;">
+          <div style="font-size:11px;color:#4a5568;"><span style="color:#a78bfa;">transition:</span> opacity .75s ease, transform .75s ease;</div>
+          <div style="font-size:11px;color:#4a5568;"><span style="color:#a78bfa;">getBoundingClientRect()</span> checks position on scroll</div>
+        </div>
+      </div>
+      <div class="anim-card">
+        <h3>💨 Hero Glow Breathing</h3>
+        <p>The hero background glow pulses using a keyframe animation that <span style="color:#a78bfa;">scales</span> from 0.95 → 1.05 and <span style="color:#a78bfa;">opacity</span> from 0.6 → 1 over 5 seconds, alternating infinitely.</p>
+        <div class="anim-demo">
+          <div style="width:60px;height:60px;border-radius:50%;background:radial-gradient(circle,rgba(109,40,217,.4),transparent 70%);animation:breathe 3s ease-in-out infinite alternate;"></div>
+          <span style="font-size:11px;color:#4a5568;">Scale 0.95→1.05 · Opacity 0.6→1 · 5s loop</span>
+        </div>
+      </div>
+      <div class="anim-card">
+        <h3>🔴 Blinking Badge Dot</h3>
+        <p>The green "available" dot in the hero badge blinks using a simple opacity animation over <span style="color:#a78bfa;">2 seconds</span> with ease-in-out timing, running infinitely.</p>
+        <div class="anim-demo">
+          <div style="width:10px;height:10px;border-radius:50%;background:#4ade80;box-shadow:0 0 8px #4ade80;animation:blink-dot 2s ease-in-out infinite;"></div>
+          <span style="font-size:11px;color:#4a5568;">opacity 1 → 0.3 → 1 · 2s loop</span>
+        </div>
+      </div>
+      <div class="anim-card">
+        <h3>🔄 Marquee Ticker</h3>
+        <p>Skills/tools bar scrolls horizontally using <span style="color:#a78bfa;">translateX</span> animation over <span style="color:#a78bfa;">28 seconds</span>, linear timing, infinite loop. Pauses on hover via <span style="color:#a78bfa;">animation-play-state: paused</span>.</p>
+        <div class="anim-marquee">
+          <div class="anim-marquee-track">
+            <span>Figma</span><span>HTML5</span><span>CSS3</span><span>JS</span><span>Figma</span><span>HTML5</span><span>CSS3</span><span>JS</span>
+          </div>
+        </div>
+      </div>
+      <div class="anim-card">
+        <h3>📊 Word Grid Flicker</h3>
+        <p>Skill word grid has random <span style="color:#a78bfa;">opacity</span> flicker every <span style="color:#a78bfa;">1100ms</span> via JavaScript <span style="color:#a78bfa;">setInterval</span>. Each word gets random opacity between 0.2 and 0.75.</p>
+        <div class="anim-demo">
+          <div class="anim-word-grid">
+            <span>Clean</span><span class="wb">HTML5</span><span>Fast</span>
+            <span class="wb">CSS3</span><span>UI</span><span class="wb">JS</span>
+          </div>
+          <span style="font-size:10px;color:#4a5568;">opacity 0.2–0.75 · 1.1s interval</span>
+        </div>
+      </div>
+      <div class="anim-card hover-demo" style="cursor:pointer;">
+        <h3>🖱️ Hover Effects — Cards & Buttons</h3>
+        <p>Card hover: <span style="color:#a78bfa;">translateY(-5px)</span> + border brightens. Button hover: <span style="color:#a78bfa;">arrow rotates -45°</span> and background lightens. All transitions use <span style="color:#a78bfa;">0.2s–0.3s ease</span>.</p>
+        <div class="anim-demo">
+          <div style="background:#0e0e20;border:1px solid rgba(167,139,250,0.18);border-radius:14px;padding:10px 16px;font-size:12px;color:#94a3b8;">Hover me! ↑ -5px lift</div>
+        </div>
+      </div>
+    </div>
+    <span class="slide-number">06 / 08</span>
+  </div>
+
+  <!-- SLIDE 7: Footer Effect -->
+  <div class="slide" id="slide7">
+    <div class="slide-top-bar">
+      <div class="logo">Jeffin<span>.</span></div>
+      <div class="presenter">Jeffin Biju — Portfolio Presentation</div>
+    </div>
+    <div class="slide-title-bar">
+      <span class="slide-section-tag">Footer & Contact</span>
+    </div>
+    <h2>Sticky Footer &amp; Contact Effect</h2>
+    <div class="footer-effect-grid">
+      <div class="footer-left">
+        <h2>Footer Stays Fixed<br>While Scrolling</h2>
+        <p>The footer is set to <span style="color:#a78bfa;">position: sticky; bottom: 0</span> with a high <span style="color:#a78bfa;">z-index</span>. When you scroll down to the contact section, the footer naturally comes into view and stays anchored at the bottom — creating a seamless experience.</p>
+        <p style="margin-top:12px;">The <span style="color:#a78bfa;">"Back to top"</span> button uses <span style="color:#a78bfa;">window.scrollTo({top: 0, behavior: 'smooth'})</span> for a smooth scroll back to the hero.</p>
+        <div class="footer-steps">
+          <div class="footer-step">
+            <div class="num">1</div>
+            <div class="text"><strong>Scroll down</strong> → Contact section comes into view</div>
+          </div>
+          <div class="footer-step">
+            <div class="num">2</div>
+            <div class="text"><strong>Footer anchors</strong> at bottom with sticky positioning</div>
+          </div>
+          <div class="footer-step">
+            <div class="num">3</div>
+            <div class="text"><strong>Back to top</strong> button → smooth scroll to hero</div>
+          </div>
+        </div>
+      </div>
+      <div class="footer-visual">
+        <div class="footer-mini">
+          <div class="label">Footer — Sticky at bottom</div>
+          <div class="links">
+            <span class="flink">Navigate</span>
+            <span class="flink">Connect</span>
+            <span class="flink">Looking For</span>
+            <span class="flink">Tools</span>
+            <span class="flink">Resume</span>
+          </div>
+        </div>
+        <div class="contact-mini">
+          <div class="c-title">Ready to work together?</div>
+          <div class="c-sub">Drop your email and I'll get back within 24 hours!</div>
+          <input type="text" class="c-input" placeholder="Enter your email" style="color:#4a5568;">
+          <button class="c-btn">Get in touch ↗</button>
+        </div>
+      </div>
+    </div>
+    <span class="slide-number">07 / 08</span>
+  </div>
+
+  <!-- SLIDE 8: Thank You -->
+  <div class="slide" id="slide8">
+    <div class="glow-center"></div>
+    <h1>Thank You!</h1>
+    <p>Questions? Let's discuss → jeffinbiju@email.com</p>
+    <div style="margin-top:30px;display:flex;gap:10px;justify-content:center;position:relative;z-index:1;">
+      <a href="https://www.linkedin.com/in/jeffin-biju-9b33543b7" target="_blank" style="display:inline-flex;align-items:center;gap:6px;padding:8px 16px;border:1px solid rgba(167,139,250,0.3);border-radius:50px;font-size:13px;color:#94a3b8;text-decoration:none;">⬡ LinkedIn</a>
+      <a href="https://github.com/errorapo" target="_blank" style="display:inline-flex;align-items:center;gap:6px;padding:8px 16px;border:1px solid rgba(167,139,250,0.3);border-radius:50px;font-size:13px;color:#94a3b8;text-decoration:none;">◈ GitHub</a>
+    </div>
+    <span class="slide-number">08 / 08</span>
+  </div>
+
+</div>
+
+<!-- Navigation -->
+<div class="nav-controls">
+  <button class="nav-btn" onclick="prevSlide()">← Prev</button>
+  <div class="dots" id="dots"></div>
+  <button class="nav-btn" onclick="nextSlide()">Next →</button>
+</div>
+
+<script>
+  const slides = document.querySelectorAll('.slide');
+  const dotsContainer = document.getElementById('dots');
+  let currentSlide = 0;
+
+  // Create dots
+  slides.forEach((_, i) => {
+    const dot = document.createElement('div');
+    dot.className = 'dot' + (i === 0 ? ' active' : '');
+    dot.onclick = () => goToSlide(i);
+    dotsContainer.appendChild(dot);
+  });
+
+  function updateSlides() {
+    slides.forEach((s, i) => s.classList.toggle('active', i === currentSlide));
+    document.querySelectorAll('.dot').forEach((d, i) => d.classList.toggle('active', i === currentSlide));
+  }
+
+  function nextSlide() {
+    currentSlide = (currentSlide + 1) % slides.length;
+    updateSlides();
+  }
+
+  function prevSlide() {
+    currentSlide = (currentSlide - 1 + slides.length) % slides.length;
+    updateSlides();
+  }
+
+  // Keyboard navigation
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight' || e.key === ' ') { e.preventDefault(); nextSlide(); }
+    if (e.key === 'ArrowLeft') { e.preventDefault(); prevSlide(); }
+  });
+
+  // Touch/swipe support
+  let touchStartX = 0;
+  document.addEventListener('touchstart', (e) => { touchStartX = e.touches[0].clientX; });
+  document.addEventListener('touchend', (e) => {
+    const diff = touchStartX - e.changedTouches[0].clientX;
+    if (Math.abs(diff) > 50) { diff > 0 ? nextSlide() : prevSlide(); }
+  });
+</script>
+
+<style>
+  /* Breathe animation for slide 6 demo */
+  @keyframes breathe {
+    from { opacity: 0.5; transform: scale(0.9); }
+    to { opacity: 1; transform: scale(1.1); }
+  }
+</style>
+
+</body>
+</html>
